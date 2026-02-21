@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Draft Pokémon — Gen 2</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <h1>Draft Pokémon</h1>
+      <p class="subtitle">Simplified Gen 2 · Pick your team, then battle</p>
+    </header>
+
+    <section id="draft-view" class="view">
+      <p class="draft-instruction" id="draft-instruction">Your turn — pick a Pokémon from the pool.</p>
+      <div class="teams-row">
+        <div class="team-panel">
+          <h2>Your team</h2>
+          <div id="player-team" class="team-slots"></div>
+        </div>
+        <div class="team-panel">
+          <h2>Opponent</h2>
+          <div id="ai-team" class="team-slots"></div>
+        </div>
+      </div>
+      <div class="pool-section">
+        <h2>Draft pool</h2>
+        <div id="draft-pool" class="draft-pool"></div>
+      </div>
+      <button type="button" id="btn-start-battle" class="btn btn-primary hidden">Start battle</button>
+    </section>
+
+    <section id="battle-view" class="view hidden">
+      <div class="battle-arena">
+        <div class="battle-side opponent-side">
+          <div class="battle-sprite-wrap opponent-sprite">
+            <img id="opponent-sprite" class="battle-sprite" src="" alt="">
+          </div>
+          <div id="opponent-pokemon" class="battle-pokemon">
+            <span class="pokemon-name"></span>
+            <div class="hp-bar-wrap"><div class="hp-bar" id="opponent-hp-bar"></div></div>
+            <span class="hp-text" id="opponent-hp-text"></span>
+          </div>
+        </div>
+        <div class="battle-side player-side">
+          <div class="battle-sprite-wrap player-sprite">
+            <img id="player-sprite" class="battle-sprite" src="" alt="">
+          </div>
+          <div id="player-pokemon" class="battle-pokemon">
+            <span class="pokemon-name"></span>
+            <div class="hp-bar-wrap"><div class="hp-bar" id="player-hp-bar"></div></div>
+            <span class="hp-text" id="player-hp-text"></span>
+          </div>
+        </div>
+      </div>
+      <div class="battle-actions">
+        <div id="moves-container" class="moves-container"></div>
+        <button type="button" id="btn-switch" class="btn btn-secondary">Switch</button>
+      </div>
+      <div id="switch-modal" class="modal hidden">
+        <div class="modal-content">
+          <h3>Choose a Pokémon</h3>
+          <div id="switch-list" class="switch-list"></div>
+          <button type="button" id="btn-cancel-switch" class="btn">Cancel</button>
+        </div>
+      </div>
+      <div id="battle-message" class="battle-message"></div>
+      <div id="game-over-panel" class="game-over-panel hidden">
+        <p id="game-over-text"></p>
+        <button type="button" id="btn-draft-again" class="btn btn-primary">Draft again</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="js/data.js"></script>
+  <script src="js/draft.js"></script>
+  <script src="js/battle.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>
